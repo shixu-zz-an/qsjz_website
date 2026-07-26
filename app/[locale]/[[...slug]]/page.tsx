@@ -90,7 +90,7 @@ export default async function Page({ params }: { params: Params }) {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: rawLocale === "zh" ? "北京清松极智科技有限公司" : "Beijing Qingsong Intelligence Technology Co., Ltd.",
-    url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://qingsong.ai",
+    url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://qingsong-enterprise-ai.shixuan-lzq.chatgpt.site",
     email: "contact@qingsong.ai",
   };
   return (

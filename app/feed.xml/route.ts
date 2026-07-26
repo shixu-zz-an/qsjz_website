@@ -1,4 +1,4 @@
-const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://qingsong.ai";
+const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://qingsong-enterprise-ai.shixuan-lzq.chatgpt.site";
 
 export function GET() {
   const items = [
