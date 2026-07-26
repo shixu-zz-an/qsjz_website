@@ -149,7 +149,7 @@ export function SolutionView({ locale, slug }: { locale: Locale; slug: keyof typ
         <div className="container integration-grid">
           <div>
             <span className="section-label">{zh ? "系统接入" : "System integration"}</span>
-            <h2>{zh ? "不要求企业先替换现有系统。" : "Do not replace the existing stack before proving value."}</h2>
+            <h2>{zh ? <>不要求企业先替换<span className="keep">现有系统</span>。</> : "Do not replace the existing stack before proving value."}</h2>
             <p>{zh ? "先接入完成这条流程所需的最小知识、身份和工具范围，再根据运行证据扩大。" : "Begin with the minimum knowledge, identity and tool access required for this workflow, then expand with operating evidence."}</p>
           </div>
           <div className="system-map">
@@ -237,7 +237,7 @@ export function PlatformView({ locale }: { locale: Locale }) {
       </section>
       <section className="page-section control-plane">
         <div className="container">
-          <div className="section-intro compact"><span className="section-label">{zh ? "运行控制面" : "Operating control plane"}</span><h2>{zh ? "知道任务正在做什么、为什么失败、花了多少，以及谁介入过。" : "Know what a task is doing, why it failed, what it cost and who intervened."}</h2></div>
+          <div className="section-intro compact"><span className="section-label">{zh ? "运行控制面" : "Operating control plane"}</span><h2>{zh ? <><span className="intent-line">知道任务正在做什么、</span><span className="intent-line">为什么失败、花了多少，</span><span className="intent-line">以及谁介入过。</span></> : "Know what a task is doing, why it failed, what it cost and who intervened."}</h2></div>
           <div className="control-grid">
             {(zh ? [["任务状态", "排队、运行、等待、失败与恢复"], ["工具调用", "输入、输出、权限与结果"], ["模型记录", "模型、Token、时延与成本"], ["人工介入", "提问、审批、修改与发布"], ["质量评估", "规则、来源、反馈与任务回放"]] : [["Task state", "Queued, running, waiting, failed and recovered"], ["Tool calls", "Inputs, outputs, access and results"], ["Model records", "Model, tokens, latency and cost"], ["Human intervention", "Questions, approvals, edits and publication"], ["Quality evaluation", "Rules, sources, feedback and task replay"]]).map(([title, copy]) => <article key={title}><h3>{title}</h3><p>{copy}</p></article>)}
           </div>
@@ -278,7 +278,7 @@ export function ServicesView({ locale }: { locale: Locale }) {
       </section>
       <section className="page-section client-role-section">
         <div className="container client-role-grid">
-          <div><span className="section-label">{zh ? "客户如何参与" : "How the client participates"}</span><h2>{zh ? "AI 项目不能被完全外包。流程负责人必须参与判断和验收。" : "An AI project cannot be completely outsourced. Process owners must join decisions and acceptance."}</h2></div>
+          <div><span className="section-label">{zh ? "客户如何参与" : "How the client participates"}</span><h2>{zh ? <><span className="intent-line">AI 项目不能被完全外包。</span><span className="intent-line">流程负责人必须参与判断和验收。</span></> : "An AI project cannot be completely outsourced. Process owners must join decisions and acceptance."}</h2></div>
           <div className="client-role-list">{(zh ? [["提供真实流程", "说明输入、人员、系统、例外和当前成本。"], ["确定责任人", "业务负责人参与样本、规则、风险与验收。"], ["提供最小接入", "按试点边界提供脱敏数据或受控系统权限。"], ["共同复盘", "用错误、介入与结果数据决定是否扩大。"]] : [["Provide the real workflow", "Explain inputs, people, systems, exceptions and current effort."], ["Assign an owner", "A business owner joins samples, rules, risk and acceptance."], ["Enable minimum access", "Provide de-identified data or controlled system access for the pilot."], ["Review together", "Use failures, interventions and outcomes to decide whether to expand."]]).map(([title, copy]) => <article key={title}><h3>{title}</h3><p>{copy}</p></article>)}</div>
         </div>
       </section>
@@ -328,7 +328,7 @@ export function InsightsView({ locale }: { locale: Locale }) {
             <span>{t(insightArticles["first-ai-pilot"].category, locale)}</span>
             <h2>{t(insightArticles["first-ai-pilot"].title, locale)}</h2>
             <p>{t(insightArticles["first-ai-pilot"].summary, locale)}</p>
-            <small>2026-07-26 · {zh ? "8 分钟阅读" : "8 min read"}</small>
+            <small>2026-07-26 · {zh ? "约 3 分钟阅读" : "About 3 min read"}</small>
             <ArrowLink href={`/${locale}/insights/first-ai-pilot`}>{zh ? "阅读全文" : "Read article"}</ArrowLink>
           </div>
           <div className="insights-list">
@@ -349,39 +349,68 @@ export function InsightsView({ locale }: { locale: Locale }) {
 export function ArticleView({ locale, slug = "first-ai-pilot" }: { locale: Locale; slug?: keyof typeof insightArticles }) {
   const zh = locale === "zh";
   const item = insightArticles[slug];
+  const leads = {
+    "first-ai-pilot": zh
+      ? "第一个试点的任务不是证明 AI 很强，而是让业务、工程和管理者共同学会判断：什么值得自动化，什么必须由人负责。"
+      : "The first pilot is not meant to prove that AI is powerful. It should teach business, engineering and management how to decide what to automate and what people must own.",
+    "demo-to-production": zh
+      ? "Demo 证明模型在理想输入下能够工作；生产系统必须证明它在权限、异常、成本和责任约束下仍然能够被管理。"
+      : "A demo proves a model can work with ideal inputs. A production system must remain manageable under access, failure, cost and accountability constraints.",
+    "agents-vs-automation": zh
+      ? "成熟的企业流程不会只选择 Agent 或只选择自动化。它会把确定性规则、语言判断和人工责任放进同一条可观察的工作流。"
+      : "A mature enterprise workflow does not choose only agents or only automation. It combines deterministic rules, language judgment and human accountability in one observable process.",
+  };
   const bodies = {
     "first-ai-pilot": zh ? [
       ["四个选择标准", "一个好的起点通常具备四个条件：每周重复发生，输入能够获得，输出可以验证，并且有明确的流程负责人。"],
+      ["用评分代替感觉", "分别给业务频率、人工投入、输入可用性、结果可验证性和风险打分。高频但不可验证的任务，不一定比低频但验收清晰的任务更适合先做。"],
       ["不要先做什么", "不要把高风险、不可逆、样本极少或横跨过多部门的任务作为第一个项目。它们可能有价值，但不适合作为组织学习 AI 工程方法的起点。"],
+      ["先建立验收样本", "在开发 Agent 之前，先收集一组真实输入、合格输出、常见错误和必须升级人工的例外。没有这组样本，团队只能凭演示效果争论质量。"],
       ["试点要回答什么", "试点需要证明端到端流程能否稳定完成，人工为何介入，质量和成本如何衡量，以及进入生产还缺少哪些条件。"],
+      ["扩大之前的决定", "试点结束后只做三个选择：停止、修正后继续，或进入生产建设。决定依据应是运行记录和验收结果，而不是演示时的主观感受。"],
     ] : [
       ["Four selection criteria", "A strong starting point happens every week, has available inputs, produces verifiable outputs and has an accountable process owner."],
+      ["Score instead of guessing", "Score frequency, manual effort, input readiness, verifiability and risk separately. A frequent but unverifiable task may be a worse first project than a smaller workflow with clear acceptance."],
       ["What not to choose first", "Avoid high-risk, irreversible, low-sample work or workflows spanning too many teams. They may be valuable later, but they are poor learning environments."],
+      ["Build an acceptance set first", "Before developing agents, collect real inputs, acceptable outputs, common failures and cases that must escalate to a person. Without this set, quality becomes an argument about a demo."],
       ["What the pilot must answer", "The pilot should show whether the end-to-end workflow runs, why people intervene, how quality and cost are measured and what production conditions remain."],
+      ["The decision before expansion", "End the pilot with one of three decisions: stop, revise and continue, or enter a production build. Use run records and acceptance evidence, not impressions from the demonstration."],
     ],
     "demo-to-production": zh ? [
       ["Demo 为什么容易", "演示可以使用干净样本、开放权限和人工兜底。生产环境必须面对信息缺失、系统失败、权限变化和长期任务。"],
+      ["先定义运行边界", "明确 Agent 可以读取什么、可以调用哪些工具、哪些操作需要确认，以及任务在什么条件下必须停止。边界不清晰时，模型效果越强，运营风险反而越难判断。"],
       ["生产需要的控制", "任务状态、失败恢复、身份权限、人工审批、工具记录、质量评估和成本分析需要被一起设计。"],
+      ["失败必须有去向", "系统超时、资料缺失、规则冲突和低置信结果不能只记录错误。每类失败都需要重试、降级、提问或升级人工的明确路径。"],
+      ["上线之后谁负责", "生产项目需要业务负责人、系统负责人和运行负责人。模型或流程变化后，必须有人复核验收样本、权限和成本是否仍在约定范围内。"],
       ["进入生产的判断", "只有当流程边界、异常处理、验收标准和运维责任都明确时，项目才具备上线条件。"],
     ] : [
       ["Why demos are easy", "A demo can use clean samples, open access and invisible human support. Production must handle missing context, system failure, changing access and long-running work."],
+      ["Define the operating boundary", "Specify what an agent may read, which tools it may call, which actions require approval and when a task must stop. Without boundaries, stronger model capability can make operational risk harder to judge."],
       ["Controls production needs", "Task state, recovery, identity, approvals, tool records, quality evaluation and cost analysis must be designed together."],
+      ["Every failure needs a destination", "Timeouts, missing information, conflicting rules and low-confidence outputs cannot end as generic errors. Each needs an explicit route to retry, degrade, ask or escalate."],
+      ["Name the production owners", "A live workflow needs business, system and operational owners. When models or processes change, someone must recheck acceptance samples, permissions and cost boundaries."],
       ["The production decision", "A workflow is ready only when boundaries, exceptions, acceptance and operational ownership are explicit."],
     ],
     "agents-vs-automation": zh ? [
       ["固定规则交给自动化", "字段转换、明确条件和稳定接口适合确定性自动化。它更快、更便宜，也更容易测试。"],
       ["语言和判断交给 Agent", "资料理解、语义匹配、信息综合和动态计划适合 Agent，但必须限定工具、知识和完成标准。"],
       ["责任决定交给人", "财务、法律、安全、发布和其他高风险决定需要明确负责人。Agent 可以准备依据，不能替代责任。"],
+      ["把三者放在一条流程里", "确定性自动化负责搬运和校验，Agent 负责理解与草拟，人负责例外和最终决定。这样比让 Agent 承担所有步骤更稳定，也更容易解释失败原因。"],
+      ["成本和时延也是设计条件", "高频、低价值步骤应优先使用规则、小模型或批处理。只有需要复杂理解时才调用更强模型，避免把每一步都变成昂贵且不可预测的推理任务。"],
+      ["定期重新划分边界", "随着样本、规则和系统能力成熟，部分 Agent 判断可以转为确定性自动化；新的例外也可能需要重新交给人工。分工不是一次性决定。"],
     ] : [
       ["Use automation for stable rules", "Field transforms, explicit conditions and stable interfaces belong in deterministic automation. It is faster, cheaper and easier to test."],
       ["Use agents for language and judgment", "Document understanding, semantic matching, synthesis and dynamic planning fit agents, with bounded tools, knowledge and completion standards."],
       ["Keep accountable decisions human", "Financial, legal, security, publication and other high-risk decisions need an owner. Agents can prepare evidence but cannot replace accountability."],
+      ["Put all three in one workflow", "Use deterministic automation for movement and validation, agents for interpretation and drafting, and people for exceptions and final decisions. This is more stable than asking an agent to own every step."],
+      ["Treat cost and latency as design inputs", "High-volume, low-value steps should use rules, smaller models or batches. Reserve stronger models for work that needs complex interpretation instead of turning every step into expensive, unpredictable reasoning."],
+      ["Revisit the boundary over time", "As samples, rules and systems mature, some agent decisions can become deterministic automation. New exceptions may need to move back to people. The division of work is not permanent."],
     ],
   };
   return (
     <main id="main" className="article-page">
-      <header className="article-header"><div className="container"><span>{t(item.category, locale)}</span><h1>{t(item.title, locale)}</h1><p>{t(item.summary, locale)}</p><small>{zh ? "清松极智研究团队" : "Qingsong Research"} · 2026-07-26 · {zh ? "8 分钟阅读" : "8 min read"}</small></div></header>
-      <section className="article-body"><div className="container article-body-grid"><aside><strong>{zh ? "本文回答" : "This article answers"}</strong>{bodies[slug].map(([title]) => <span key={title}>{title}</span>)}</aside><article><p className="article-lead">{zh ? "企业 AI 的第一原则不是追求最大的自动化率，而是建立一套业务能够理解、验证和持续改进的运行方法。" : "The first principle of enterprise AI is not maximum automation. It is an operating method the business can understand, verify and improve."}</p>{bodies[slug].map(([title, copy]) => <section key={title}><h2>{title}</h2><p>{copy}</p></section>)}<div className="article-next"><strong>{zh ? "下一步" : "Next step"}</strong><p>{zh ? "把一个候选流程的输入、角色、耗时、错误和系统写在一页纸上，就可以开始第一次机会判断。" : "Put one candidate workflow's inputs, roles, effort, errors and systems on one page. That is enough to begin an opportunity assessment."}</p><ArrowLink href={`/${locale}/contact`}>{zh ? "预约业务诊断" : "Book a diagnosis"}</ArrowLink></div></article></div></section>
+      <header className="article-header"><div className="container"><span>{t(item.category, locale)}</span><h1>{t(item.title, locale)}</h1><p>{t(item.summary, locale)}</p><small>{zh ? "清松极智研究团队" : "Qingsong Research"} · 2026-07-26 · {zh ? "约 3 分钟阅读" : "About 3 min read"}</small></div></header>
+      <section className="article-body"><div className="container article-body-grid"><aside><strong>{zh ? "本文回答" : "This article answers"}</strong>{bodies[slug].map(([title]) => <span key={title}>{title}</span>)}</aside><article><p className="article-lead">{leads[slug]}</p>{bodies[slug].map(([title, copy]) => <section key={title}><h2>{title}</h2><p>{copy}</p></section>)}<div className="article-next"><strong>{zh ? "下一步" : "Next step"}</strong><p>{zh ? "把一个候选流程的输入、角色、耗时、错误和系统写在一页纸上，就可以开始第一次机会判断。" : "Put one candidate workflow's inputs, roles, effort, errors and systems on one page. That is enough to begin an opportunity assessment."}</p><ArrowLink href={`/${locale}/contact`}>{zh ? "预约业务诊断" : "Book a diagnosis"}</ArrowLink></div></article></div></section>
     </main>
   );
 }
