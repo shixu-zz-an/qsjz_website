@@ -17,6 +17,7 @@ import {
 import { HomeV2 } from "@/components/HomeV2";
 import { industries, locales, pageMeta, solutions } from "@/content/site";
 import type { Locale } from "@/content/site";
+import { insightArticles, t } from "@/content/experience";
 
 type Params = Promise<{ locale: string; slug?: string[] }>;
 
@@ -29,7 +30,7 @@ function getTitle(locale: Locale, path: string) {
   const [top, detail] = path.split("/");
   if (top === "solutions" && detail && detail in solutions) return solutions[detail as keyof typeof solutions][locale][0];
   if (top === "industries" && detail && detail in industries) return industries[detail as keyof typeof industries][locale][0];
-  if (top === "insights" && detail === "first-ai-pilot") return locale === "zh" ? "如何选择第一个企业 AI 试点项目" : "How to Choose Your First Enterprise AI Pilot";
+  if (top === "insights" && detail && detail in insightArticles) return t(insightArticles[detail as keyof typeof insightArticles].title, locale);
   return pageMeta[top]?.[locale]?.[0] ?? (locale === "zh" ? "页面未找到" : "Page not found");
 }
 
@@ -38,6 +39,7 @@ function getDescription(locale: Locale, path: string) {
   const [top, detail] = path.split("/");
   if (top === "solutions" && detail && detail in solutions) return solutions[detail as keyof typeof solutions][locale][2];
   if (top === "industries" && detail && detail in industries) return industries[detail as keyof typeof industries][locale][1];
+  if (top === "insights" && detail && detail in insightArticles) return t(insightArticles[detail as keyof typeof insightArticles].summary, locale);
   return pageMeta[top]?.[locale]?.[1] ?? "";
 }
 
@@ -73,7 +75,7 @@ function renderView(locale: Locale, path: string) {
   if (top === "services" && !detail) return <ServicesView locale={locale} />;
   if (top === "cases" && !detail) return <CasesView locale={locale} />;
   if (top === "insights" && !detail) return <InsightsView locale={locale} />;
-  if (top === "insights" && detail === "first-ai-pilot") return <ArticleView locale={locale} />;
+  if (top === "insights" && detail && detail in insightArticles) return <ArticleView locale={locale} slug={detail as keyof typeof insightArticles} />;
   if (top === "about" && !detail) return <AboutView locale={locale} />;
   if (top === "contact" && !detail) return <ContactView locale={locale} />;
   if ((top === "privacy" || top === "cookies" || top === "terms") && !detail) return <LegalView locale={locale} type={top} />;

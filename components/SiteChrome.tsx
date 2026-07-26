@@ -5,7 +5,7 @@ export function Logo({ locale }: { locale: Locale }) {
   return (
     <a className="logo" href={`/${locale}`} aria-label={locale === "zh" ? "清松极智首页" : "Qingsong home"}>
       <span className="logo-monogram" aria-hidden="true">QS</span>
-      <span>清松极智<small>QINGSONG INTELLIGENCE</small></span>
+      <span>清松极智<small>ENTERPRISE AI ENGINEERING</small></span>
     </a>
   );
 }
@@ -46,7 +46,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       <div className="container footer-grid">
         <div>
           <Logo locale={locale} />
-          <p>{zh ? "把业务流程建设成可执行、可管理、可审计的 AI 工作流。" : "Turn business processes into executable, governed and auditable AI workflows."}</p>
+          <p>{zh ? "从业务判断到生产运营，把企业流程建设成可执行、可验证、可持续改进的 AI 工作流。" : "From business assessment to live operations, build executable, verifiable and continuously improvable AI workflows."}</p>
         </div>
         <div><strong>{zh ? "业务" : "Explore"}</strong><a href={`/${locale}/solutions`}>{zh ? "解决方案" : "Solutions"}</a><a href={`/${locale}/industries`}>{zh ? "行业方案" : "Industries"}</a><a href={`/${locale}/services`}>{zh ? "服务与交付" : "Services"}</a></div>
         <div><strong>{zh ? "资源" : "Resources"}</strong><a href={`/${locale}/platform`}>{zh ? "平台能力" : "Platform"}</a><a href={`/${locale}/cases`}>{zh ? "案例" : "Cases"}</a><a href={`/${locale}/insights`}>{zh ? "知识中心" : "Insights"}</a></div>
