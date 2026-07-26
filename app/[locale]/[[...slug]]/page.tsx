@@ -6,7 +6,6 @@ import {
   ArticleView,
   CasesView,
   ContactView,
-  HomeView,
   IndexView,
   IndustryView,
   InsightsView,
@@ -15,6 +14,7 @@ import {
   ServicesView,
   SolutionView,
 } from "@/components/PageViews";
+import { HomeV2 } from "@/components/HomeV2";
 import { industries, locales, pageMeta, solutions } from "@/content/site";
 import type { Locale } from "@/content/site";
 
@@ -62,7 +62,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 function renderView(locale: Locale, path: string) {
-  if (!path) return <HomeView locale={locale} />;
+  if (!path) return <HomeV2 locale={locale} />;
   const [top, detail, extra] = path.split("/");
   if (extra) notFound();
   if (top === "solutions" && !detail) return <IndexView locale={locale} type="solutions" />;

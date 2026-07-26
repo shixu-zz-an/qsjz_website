@@ -4,15 +4,15 @@ import { nav } from "@/content/site";
 export function Logo({ locale }: { locale: Locale }) {
   return (
     <a className="logo" href={`/${locale}`} aria-label={locale === "zh" ? "清松极智首页" : "Qingsong home"}>
-      <span className="logo-mark" aria-hidden="true"><i /><i /><i /></span>
-      <span>清松极智<small>QINGSONG AI</small></span>
+      <span className="logo-monogram" aria-hidden="true">QS</span>
+      <span>清松极智<small>QINGSONG INTELLIGENCE</small></span>
     </a>
   );
 }
 
 export function SiteHeader({ locale, path }: { locale: Locale; path: string }) {
   const other = locale === "zh" ? "en" : "zh";
-  const diagnostic = locale === "zh" ? "预约 AI 诊断" : "Book AI diagnosis";
+  const diagnostic = locale === "zh" ? "预约业务诊断" : "Book a diagnosis";
   return (
     <header className="site-header">
       <div className="container nav-shell">

@@ -9,7 +9,7 @@ export const solutions = {
   },
   "knowledge-work": {
     zh: ["AI 知识工作", "让企业知识参与真实业务任务", "在权限范围内检索、引用并更新企业知识，让知识库从回答问题走向支持决策与执行。"],
-    en: ["AI Knowledge Work", "Make enterprise knowledge useful inside real work", "Retrieve, cite and update governed knowledge so it supports decisions and execution—not just Q&A."],
+    en: ["AI Knowledge Work", "Make enterprise knowledge useful inside real work", "Retrieve, cite and update governed knowledge so it supports decisions and execution-not just Q&A."],
   },
   "workflow-automation": {
     zh: ["AI 流程自动化", "处理规则之外的语言、资料和判断", "将邮件、表单、工单、审批、查询和跨系统操作编排成带人工确认的 AI 工作流。"],
@@ -106,7 +106,7 @@ export const pageMeta: Record<string, { zh: [string, string]; en: [string, strin
   },
   about: {
     zh: ["让企业 AI 回到真实业务", "我们成立清松极智，是因为 AI 的难点不在演示，而在流程、责任和生产工程。"],
-    en: ["Bring Enterprise AI Back to Real Work", "Qingsong exists because the hard part of AI is not the demo—it is process, accountability and production engineering."],
+    en: ["Bring Enterprise AI Back to Real Work", "Qingsong exists because the hard part of AI is not the demo-it is process, accountability and production engineering."],
   },
   contact: {
     zh: ["从一次 AI 机会诊断开始", "告诉我们一个正在消耗时间、反复发生且结果可以衡量的业务流程。"],
